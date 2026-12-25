@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous AI Research Agent</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: #1f2933; }
+  textarea { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; border: 1px solid #bbc; border-radius: 6px; }
+  button { padding: 9px 18px; font: inherit; border: 0; border-radius: 6px; background: #2454d6; color: white; cursor: pointer; margin-right: 8px; }
+  button:disabled { opacity: .5; cursor: wait; }
+  button.secondary { background: #667; }
+  #status { margin: 16px 0; font-weight: 600; }
+  #steps, #stats { color: #667; font-size: 14px; }
+  #report { border-top: 1px solid #dde; margin-top: 20px; overflow-wrap: anywhere; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <h1>Autonomous AI Research Agent</h1>
+  <p>Ask a question. AI agents plan, search, verify and write a cited report.</p>
+
+  <textarea id="question" rows="3" maxlength="300" placeholder="How does the Model Context Protocol help AI agents use tools?"></textarea>
+  <p><button id="start">Start research</button></p>
+
+  <div id="status"></div>
+  <div id="steps"></div>
+  <div id="stats"></div>
+  <div id="approval" hidden>
+    <p>Review the report below. Publishing needs your approval.</p>
+    <button id="approve">Approve and publish</button>
+    <button id="reject" class="secondary">Reject</button>
+  </div>
+  <div id="report"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABELS = {
+  running: "Researching... this takes 1 to 3 minutes.",
+  waiting_approval: "Waiting for your approval",
+  publishing: "Saving your decision...",
+  published: "Published",
+  rejected: "Rejected. The report was not published.",
+  completed: "Finished, but there was not enough evidence to publish.",
+  failed: "The run failed. The free AI limit may be used up.",
+  publish_failed: "Publishing failed.",
+  unfinished: "The run did not finish."
+};
+let timer;
+
+async function api(url, body) {
+  const options = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Enter a question of at least 10 characters.");
+  return data;
+}
+
+// Web content is untrusted, so text is only ever added with textContent.
+function showReport(markdown) {
+  const box = $("report");
+  box.replaceChildren();
+  let list = null;
+  for (const line of markdown.split("\n")) {
+    const item = line.match(/^(- |\d+\. )(.*)$/);
+    if (item) {
+      const type = item[1] === "- " ? "UL" : "OL";
+      if (!list || list.tagName !== type) list = box.appendChild(document.createElement(type));
+      const li = list.appendChild(document.createElement("li"));
+      const link = item[2].match(/^\[(.*?)\]\((https?:\/\/.*)\)$/);
+      if (link) {
+        const a = li.appendChild(document.createElement("a"));
+        a.textContent = link[1]; a.href = link[2]; a.target = "_blank"; a.rel = "noopener noreferrer";
+      } else li.textContent = item[2];
+    } else if (line.trim()) {
+      list = null;
+      const heading = line.match(/^(#{1,2}) (.*)$/);
+      const el = box.appendChild(document.createElement(heading ? "h" + (heading[1].length + 1) : "p"));
+      el.textContent = heading ? heading[2] : line;
+    }
+  }
+}
+
+async function refresh() {
+  clearTimeout(timer);
+  const id = location.hash.slice(1);
+  if (!id) return;
+  try {
+    const run = await api("/api/runs/" + encodeURIComponent(id));
+    $("question").value = run.question;
+    $("status").textContent = LABELS[run.status] || run.status;
+    $("steps").textContent = run.progress.length ? "Finished: " + run.progress.join(" → ") : "";
+    const s = run.stats;
+    $("stats").textContent = s.tools_total ? `Verified facts: ${s.verified} · Rejected: ${s.rejected} · Tool calls succeeded: ${s.tools_ok}/${s.tools_total}` : "";
+    $("approval").hidden = run.status !== "waiting_approval";
+    showReport(run.report_markdown);
+    const busy = run.status === "running" || run.status === "publishing";
+    $("start").disabled = busy;
+    if (busy) timer = setTimeout(refresh, 3000);
+  } catch (error) {
+    $("status").textContent = error.message;
+  }
+}
+
+$("start").onclick = async () => {
+  $("start").disabled = true;
+  try {
+    const run = await api("/api/research", { question: $("question").value });
+    location.hash = run.id;
+  } catch (error) {
+    $("status").textContent = error.message;
+    $("start").disabled = false;
+  }
+};
+
+async function decide(approved) {
+  $("approval").hidden = true;
+  try { await api(`/api/runs/${encodeURIComponent(location.hash.slice(1))}/approval`, { approved }); }
+  catch (error) { $("status").textContent = error.message; }
+  refresh();
+}
+$("approve").onclick = () => decide(true);
+$("reject").onclick = () => decide(false);
+window.onhashchange = refresh;
+refresh();
+</script>
+</body>
+</html>

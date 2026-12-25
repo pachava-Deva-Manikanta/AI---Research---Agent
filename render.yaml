@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-research-agent
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: uv sync --frozen
+    startCommand: uv run --no-sync python run.py
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

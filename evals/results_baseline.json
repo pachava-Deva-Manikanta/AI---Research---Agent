@@ -1,0 +1,97 @@
+[
+  {
+    "id": "mcp",
+    "completed": true,
+    "error": "",
+    "seconds": 42,
+    "tools_ok": 17,
+    "tools_total": 20,
+    "report": "# Model Context Protocol Overview and Its Role in Connecting AI Applications to Tools\n\nThe Model Context Protocol (MCP) is an open\u2011source standard that enables AI systems to securely connect to external data sources and tools through a client\u2011host\u2011server architecture using JSON\u2011RPC 2.0. It defines tool descriptions with JSON Schema, standardizes discovery and usage of tools, and is applied in real\u2011world AI assistants, agents, and business automation scenarios.\n\n## Definition and Core Components\n\n- The Model Context Protocol (MCP) is an open\u2011source standard that lets AI systems, especially large language models, securely connect to external data sources and tools. [1]\n- MCP follows a client\u2011host\u2011server architecture, comprising three main components: MCP Host, MCP Client, and MCP Server. [1]\n\n## Communication Mechanism\n\n- MCP uses JSON\u2011RPC 2.0 and defines three roles\u2014hosts, clients, and servers\u2014to enable persistent, stateful sessions between models and tools. [2]\n- Tools in MCP are described by a name, description, and JSON Schema for parameters, allowing the model to decide when to invoke them based on the description. [2]\n- MCP standardizes how AI models discover and use external tools, reducing the need for custom integrations and enabling a single MCP server to serve multiple models. [3]\n\n## Real\u2011World Applications\n\n- In practice, MCP allows AI assistants, agents, and copilots to retrieve context and interact with business applications in a structured, predictable way, speeding up deployment from pilot to production. [4][5]\n- Real\u2011world implementations include browser automation with Playwright MCP, document management systems, and business automation tasks such as updating CRM records and booking calendar events via an MCP server. [6]\n\n## Sources\n\n1. [What is Model Context Protocol? Key Components & How it Works?](https://reliasoftware.com/blog/what-is-model-context-protocol)\n2. [Model Context Protocol: The Standard That Finally Solves AI Tool Integration](https://tianpan.co/blog/2025-10-09-model-context-protocol-practical-guide)\n3. [MCP (Model Context Protocol) Complete Guide: The New Standard for AI Tool Integration - Crazyrouter](https://crazyrouter.com/en/blog/mcp-model-context-protocol-complete-guide)\n4. [What is Model Context Protocol (MCP)? Definition, Benefits, Use Cases | AtScale](https://www.atscale.com/glossary/model-context-protocol-mcp)\n5. [MCP (Model Context Protocol) Use Cases: Real-World Applications & Business Impact](https://www.goodcall.com/voice-ai/model-context-protocol-use-cases#key-benefits-of-mcp-for-businesses)\n6. [What is MCP (Model Context Protocol) and Why It Matters for AI Agents | BSWEN](https://docs.bswen.com/blog/2026-02-28-mcp-model-context-protocol)\n",
+    "points_covered": 1,
+    "points_total": 3,
+    "claims_cited_correctly": 1,
+    "claims_total": 7,
+    "unsupported": 8,
+    "statements_total": 9
+  },
+  {
+    "id": "rag",
+    "completed": true,
+    "error": "",
+    "seconds": 30,
+    "tools_ok": 9,
+    "tools_total": 12,
+    "report": "# Retrieval Augmented Generation and Hallucination Reduction\n\nGrounded retrieval augmented generation (RAG) compels language models to base their responses on specific retrieved documents, which are cited for verification. This grounding reduces the occurrence of unverified or fabricated statements, thereby lowering hallucinations.\n\n## Grounding Answers in Retrieved Documents\n\n- RAG forces the model to base its answer on specific retrieved documents, providing citations for each claim. [1]\n\n## Verification and Hallucination Mitigation\n\n- The attached citations enable humans to verify sources, reducing the likelihood of unverified statements and hallucinations. [1]\n\n## Sources\n\n1. [Source-Cited Answers, Explained: How Grounded RAG Actually Prevents Hallucination \u2014 Fooyo](https://www.fooyo.sg/source-cited-answers-explained-how-grounded-rag-actually-prevents-hallucination)\n",
+    "points_covered": 2,
+    "points_total": 3,
+    "claims_cited_correctly": 2,
+    "claims_total": 2,
+    "unsupported": 0,
+    "statements_total": 4
+  },
+  {
+    "id": "https",
+    "completed": true,
+    "error": "",
+    "seconds": 11,
+    "tools_ok": 12,
+    "tools_total": 12,
+    "report": "# How HTTPS Secures Web Traffic\n\nHTTPS protects data confidentiality using asymmetric RSA or elliptic\u2011curve encryption together with AES symmetric encryption, and employs AEAD ciphers for combined confidentiality and integrity. The TLS handshake establishes a shared session key through a client\u2011server exchange, while digital certificates issued by a PKI authenticate the server\u2019s identity.\n\n## Encryption Mechanisms\n\n- HTTPS uses RSA or Elliptic Curve Cryptography for asymmetric encryption and AES for symmetric encryption to protect data confidentiality. [1]\n- TLS 1.3 permits only Authenticated Encryption with Associated Data (AEAD) ciphers, which provide both confidentiality and integrity in a single operation. [2]\n\n## TLS Handshake and Key Exchange\n\n- During a TLS handshake, the client sends a Client Hello, the server replies with a Server Hello and its certificate, and the client encrypts a pre\u2011master secret with the server\u2019s public key to establish a shared session key. [3]\n\n## Authentication via PKI\n\n- Digital certificates bind a server\u2019s public key to its identity, allowing the client to verify the server\u2019s authenticity during the TLS handshake. [4]\n- Public key infrastructure (PKI) certificates are issued by certificate authorities, signed with a root or intermediate root, and verified by browsers against a pre\u2011installed root store. [5]\n\n## Sources\n\n1. [Understanding HTTPS Encryption: How It Works - InfoSec4TC](https://www.infosec4tc.com/understanding-https-encryption-how-it-works)\n2. [HTTPS Encryption: How It Works and What It Protects - LegalClarity](https://legalclarity.org/https-encryption-how-it-works-and-what-it-protects)\n3. [TLS Handshake - Entro](https://entro.security/glossary/tls-handshake)\n4. [Certificates and PKI (Public-Key Infrastructure)](https://www.billdietrich.me/CertificatesAndPKI.html)\n5. [PKI: What Is a PKI Certificate and How Do I Get One?](https://sectigostore.com/blog/what-is-a-pki-certificate)\n",
+    "judge_error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks9p58hteqztd2hqmst2thyf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1690. The request's expected output tokens exceed the enforced l"
+  },
+  {
+    "id": "indexes",
+    "completed": true,
+    "error": "",
+    "seconds": 30,
+    "tools_ok": 17,
+    "tools_total": 20,
+    "report": "# Impact of Database Indexes on Query Performance and Resource Costs\n\nIndexes accelerate queries by reducing the search space and enabling efficient filtering, sorting, and range operations, often cutting execution time from seconds to milliseconds. However, they consume additional storage (5\u201130% of table size per index) and impose CPU, I/O, memory, and lock overhead during data modifications, making write operations slower.\n\n## How Indexes Speed Up Queries\n\n- Indexes reduce the search space, allowing the database to locate relevant rows via a quick lookup instead of scanning the entire table. [1]\n- They enable efficient filtering and sorting, so range queries and ORDER BY operations can be performed directly on the indexed order without extra sorting. [1]\n- Proper indexing can drop query times from seconds to milliseconds, as demonstrated by MongoDB performance reports. [2]\n\n## Storage and Maintenance Overhead of Indexes\n\n- Each index consumes storage space, often exceeding the size of the base table, and adds CPU, I/O, memory, and lock contention costs during data modifications. [3]\n- Indexes increase write overhead because every INSERT, UPDATE, or DELETE must update the index structures, slowing write performance and potentially causing lock contention. [4]\n- A typical index adds between 5% and 15% of the base table size as additional storage overhead. [5]\n- Each secondary index can add roughly 10% to 30% of the base table size, and multiple indexes compound this effect. [6]\n\n## Balancing Benefits and Costs\n\n- The decision to add an index depends on the trade\u2011off between faster read queries and slower write operations, as well as the acceptable storage overhead. [4][5][6]\n\n## Sources\n\n1. [What are database indexes and how do they improve query performance?](https://www.designgurus.io/answers/detail/what-are-database-indexes-and-how-do-they-improve-query-performance)\n2. [MongoDB Indexing: Speed Up Your Queries | Database Sample Blog](https://databasesample.com/blog/mongodb-indexing:-speed-up-your-queries)\n3. [Index Maintenance Cost \u2014 Index Selection: The Art\u2026 | OneNoughtOne](https://www.onenoughtone.com/learn/index-selection/2)\n4. [Database indexing | C3X](https://c3x.dev/blog/database-indexing-cost-performance)\n5. [http://www.vldb.org/pvldb/vol10/p385-yu.pdf](http://www.vldb.org/pvldb/vol10/p385-yu.pdf)\n6. [Storage Estimation \u2014 HLD: Back-of-the-Envelope\u2026 | OneNoughtOne](https://www.onenoughtone.com/learning-path/computer-science-interview-foundations/learning/hld-system-design-thinking-back-of-envelope-estimation/3)\n",
+    "judge_error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks9p58hteqztd2hqmst2thyf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1301. The request's expected output tokens exceed the enforced l"
+  },
+  {
+    "id": "threads",
+    "completed": true,
+    "error": "",
+    "seconds": 30,
+    "tools_ok": 19,
+    "tools_total": 20,
+    "report": "# Differences Between Processes and Threads\n\nProcesses are independent programs with separate virtual address spaces and consume more resources, while threads are the smallest execution units within a process that share code, data, and heap but have their own stack and registers. The distinct memory and resource allocation characteristics define the primary differences between them.\n\n## Definitions and Core Characteristics\n\n- A process is an independent program in execution with its own virtual address space and operating\u2011system resources. [1]\n- A thread is the smallest unit of execution inside a process, sharing the process\u2019s code, data, and heap while maintaining its own stack, registers, and program counter. [1]\n\n## Resource Allocation and Memory Management\n\n- Processes have separate memory spaces and consume more resources than threads. [2]\n\n## Sources\n\n1. [10 Operating System Interview Questions | Interview Pilot](https://www.interviewpilot.app/blog/operating-system-interview-questions)\n2. [Process vs. Thread | Baeldung on Computer Science](https://www.baeldung.com/cs/process-vs-thread)\n",
+    "judge_error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks9p58hteqztd2hqmst2thyf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1690. The request's expected output tokens exceed the enforced l"
+  },
+  {
+    "id": "raft",
+    "completed": true,
+    "error": "",
+    "seconds": 29,
+    "tools_ok": 17,
+    "tools_total": 18,
+    "report": "# How Raft Achieves Consensus in Distributed Systems\n\nRaft reaches consensus by electing a leader that controls a replicated log, using heartbeats and timeouts to trigger elections, and ensuring log consistency through leader\u2011driven overwrites and majority agreement. The algorithm also requires candidates to have up\u2011to\u2011date logs before they can become leaders, preventing stale nodes from taking control.\n\n## Leader Election and Role Transitions\n\n- Raft achieves consensus by electing a leader that manages a replicated log, while followers passively receive updates and candidates initiate elections when heartbeats fail. [1]\n- Followers become candidates if they do not receive a heartbeat within a randomized timeout, ensuring liveness and triggering new elections. [2]\n- A candidate must have a log that is at least as up\u2011to\u2011date as any other node\u2019s log to win an election, preventing outdated nodes from becoming leaders. [3]\n\n## Log Replication and Consistency\n\n- When a follower\u2019s log is not consistent with the leader\u2019s log, the leader will override the follower\u2019s log with its own entries to maintain consistency. [4]\n- Raft uses a rule that the leader can append only new entries to the log and must ensure those entries are consistent with the log of the majority of participants. [4]\n\n## Sources\n\n1. [Raft Consensus Algorithm](https://jmfayard.github.io/thoughts/Raft-Consensus-Algorithm)\n2. [Understanding the Raft Consensus Protocol](https://www.systutorials.com/understanding-the-raft-consensus-protocol)\n3. [Raft Consensus Algorithm Explained: Leader Election and Log Replication \u2014 bool.dev](https://bool.dev/blog/detail/raft-consensus-algorithm)\n4. [Raft | YugabyteDB Docs](https://docs.yugabyte.com/preview/architecture/docdb-replication/raft)\n",
+    "judge_error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks9p58hteqztd2hqmst2thyf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1690. The request's expected output tokens exceed the enforced l"
+  },
+  {
+    "id": "venv",
+    "completed": true,
+    "error": "",
+    "seconds": 34,
+    "tools_ok": 17,
+    "tools_total": 20,
+    "report": "# Isolation Mechanisms of Python Virtual Environments\n\nPython virtual environments isolate project dependencies by providing a self\u2011contained directory with its own interpreter and packages, modifying the PATH and sys.path during activation, and setting the VIRTUAL_ENV variable to ensure tools and subprocesses use the isolated environment. These mechanisms prevent interference with system\u2011wide packages.\n\n## Self\u2011Contained Directory Structure\n\n- A virtual environment is a self\u2011contained directory that includes its own copy of the Python interpreter and a separate set of installed packages, keeping them distinct from the system Python. [1]\n\n## PATH Prepending on Activation\n\n- Activation scripts prepend the virtual environment\u2019s bin (or Scripts) directory to the PATH, so commands like `python` and `pip` invoke the environment\u2019s interpreter and packages instead of the global ones. [2]\n\n## Import Path Redirection\n\n- When activated, the environment\u2019s site\u2011packages directory is added to sys.path, ensuring that imports resolve to the environment\u2019s packages rather than the global site\u2011packages. [3]\n\n## Environment Variable for Detection\n\n- Activation sets the VIRTUAL_ENV environment variable to the path of the active virtual environment, which tools use to detect the active environment and which subprocesses inherit, reinforcing isolation. [4]\n\n## Sources\n\n1. [Virtual Environments (venv) \u2014 Understand virtual environments conceptually (venv) and why they are used - Python | Varsity Tutors](https://www.varsitytutors.com/learner/subjects/python/lessons/virtual-environments-venv)\n2. [venv \u2014 Creation of virtual environments \u2014 Python 3.15.2 documentation](https://docs.python.org/3/library/venv.html?from=20421&from_column=20421)\n3. [Exploring Python Virtual Environments | xbe.at](https://xbe.at/python/exploring-python-virtual-environments)\n4. [What's the Difference Between Running a Script with Virtualenv Interpreter (Without Activation) and an Activated Virtualenv? \u2014 w3tutorials.net](https://www.w3tutorials.net/blog/running-script-without-virtualenv-activation)\n",
+    "points_covered": 2,
+    "points_total": 3,
+    "claims_cited_correctly": 2,
+    "claims_total": 4,
+    "unsupported": 0,
+    "statements_total": 6
+  },
+  {
+    "id": "ssrf",
+    "completed": true,
+    "error": "",
+    "seconds": 27,
+    "tools_ok": 20,
+    "tools_total": 20,
+    "report": "# Understanding Server\u2011Side Request Forgery (SSRF) and Prevention Strategies\n\nServer\u2011side request forgery occurs when an application fetches a user\u2011supplied URL, enabling attackers to reach internal or restricted resources. Developers can mitigate SSRF by sanitizing inputs, enforcing allowlists for destinations, validating IP addresses, disabling redirects, and applying network\u2011level restrictions.\n\n## What is SSRF?\n\n- Server\u2011side request forgery (SSRF) happens when an application retrieves a URL or address supplied by a user, allowing the attacker to direct the server to internal or otherwise inaccessible resources. [1]\n- When an application must fetch arbitrary URLs, it should resolve the hostname itself, verify that every resolved address is public, connect directly to that IP (pinning it), and strip authentication headers from the outbound request. [2]\n\n## Application\u2011Level Defenses\n\n- Sanitize and validate all client\u2011supplied input, using a positive allowlist for URL schema, port, and destination, and avoid sending raw responses to clients. [3]\n- Defenses include allowing only known destinations, validating the resolved IP address, and not following redirects unless explicitly permitted. [1]\n- Disabling HTTP redirects at the application level adds an additional safety net against SSRF. [4]\n\n## Network\u2011Level Controls\n\n- Enforce an allowlist of permitted domains and block all requests to private IP ranges such as 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16. [4]\n- Restrict outbound network access via firewall rules to provide an additional safety net against SSRF. [4]\n\n## Sources\n\n1. [SSRF example: how it works and how to fix it](https://hackergpt.org/blog/ssrf-example)\n2. [SSRF & Outbound Requests \u2014 Engineering Map](https://theengmap.vercel.app/backend/backend-security/ssrf-and-outbound-requests)\n3. [A10 Server Side Request Forgery (SSRF) - OWASP Top 10:2021](https://owasp.org/Top10/A10_2021-Server-Side_Request_Forgery_(SSRF))\n4. [Stop SSRF: Practical Prevention Measures That Actually Work](https://secopsalert.com/section/vulnerabilities/stop-ssrf-practical-prevention-measures-that)\n",
+    "judge_error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01ks9p58hteqztd2hqmst2thyf` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1301. The request's expected output tokens exceed the enforced l"
+  }
+]

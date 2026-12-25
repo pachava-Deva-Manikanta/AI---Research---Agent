@@ -1,0 +1,18 @@
+[
+  {"id": "mcp", "question": "What is the Model Context Protocol and how does it connect AI applications to tools?",
+   "key_points": ["MCP is an open protocol introduced by Anthropic", "It uses a client-server design where AI applications connect to MCP servers", "Servers can expose tools, resources and prompts"]},
+  {"id": "rag", "question": "How does retrieval augmented generation reduce hallucinations in language models?",
+   "key_points": ["Relevant documents are retrieved when the question is asked", "The retrieved text is added to the model's prompt or context", "Grounding reduces hallucinations but does not remove them completely"]},
+  {"id": "https", "question": "How does the HTTPS protocol keep web traffic secure?",
+   "key_points": ["TLS encrypts the data in transit", "Certificates verify the identity of the server", "Integrity checks detect tampering"]},
+  {"id": "indexes", "question": "Why do database indexes speed up queries and what do they cost?",
+   "key_points": ["An index avoids scanning the whole table", "Indexes need extra storage", "Indexes make inserts and updates slower"]},
+  {"id": "threads", "question": "What is the difference between processes and threads in an operating system?",
+   "key_points": ["Each process has its own memory space", "Threads of one process share its memory", "Threads are cheaper to create and switch than processes"]},
+  {"id": "raft", "question": "How does the Raft algorithm achieve consensus in distributed systems?",
+   "key_points": ["The servers elect a leader", "The leader replicates its log to the followers", "An entry is committed once a majority has stored it"]},
+  {"id": "venv", "question": "How does a Python virtual environment isolate project dependencies?",
+   "key_points": ["Each environment has its own site-packages directory", "The environment's Python interpreter uses those packages", "Projects can use different package versions without conflicts"]},
+  {"id": "ssrf", "question": "What is server-side request forgery and how can developers prevent it?",
+   "key_points": ["An attacker makes the server send requests to unintended destinations", "It can expose internal services or private networks", "Prevention includes validating URLs, using allowlists and blocking private addresses"]}
+]
